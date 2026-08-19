@@ -6,7 +6,10 @@ if (!mongoUri) {
   throw new Error("MONGODB_URI is not configured");
 }
 
-const client = new MongoClient(mongoUri);
+const client = new MongoClient(mongoUri, {
+  tls: true,
+  family: 4,
+});
 let databasePromise: Promise<Db> | null = null;
 
 export const getDatabase = (): Promise<Db> => {
