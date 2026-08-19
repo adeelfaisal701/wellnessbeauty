@@ -59,6 +59,10 @@ const requireAdmin = (req: express.Request, res: express.Response, next: express
   next();
 };
 
+app.get("/", (_req, res) => {
+  res.json({ status: "ok", service: "wellness-beauty-backend" });
+});
+
 app.get("/health", (_req, res) => {
   res.json({ status: "ok" });
 });
@@ -171,6 +175,7 @@ app.delete("/api/orders/:id", requireAdmin, async (req, res) => {
 const startServer = async () => {
   await getDatabase();
   app.listen(port, () => {
+    message: `Wellness Beauty backend listening on port ${port}`
     console.log(`Wellness Beauty backend listening on port ${port}`);
   });
 };
