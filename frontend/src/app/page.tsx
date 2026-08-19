@@ -7,7 +7,6 @@ import IngredientsSection from "@/components/landing/IngredientsSection";
 import ReviewsSection from "@/components/landing/ReviewsSection";
 import OrderSection from "@/components/landing/OrderSection";
 import Footer from "@/components/landing/Footer";
-import { apiFetch } from "@/lib/api-client";
 import type { Product } from "@/types/domain";
 export default function LandingPage() {
   const [product, setProduct] = useState<Product | null>(null);
@@ -15,7 +14,9 @@ export default function LandingPage() {
 
   const loadProduct = () => {
     setError(false);
-    apiFetch("/api/products")
+    fetch("https://wellnessbeauty-production-290b.up.railway.app/api/products", {
+      credentials: "include",
+    })
       .then((response) => {
         if (!response.ok) throw new Error("Unable to load product");
         return response.json();
