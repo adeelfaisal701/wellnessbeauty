@@ -29,14 +29,14 @@ const adminSessions = new Set<string>();
 const adminSessionCookie = "wellness_admin_session";
 const allowedOrigins = (process.env.FRONTEND_ORIGINS || "http://localhost:3000")
   .split(",")
-  .map((origin) => origin.trim())
+  .map((origin) => origin.trim().replace(/\/$/, ""))
   .filter(Boolean);
 
 app.use(
   cors({
     credentials: true,
     origin(origin, callback) {
-      if (!origin || allowedOrigins.includes(origin)) {
+      if (!origin || allowedOrigins.includes(origin.replace(/\/$/, ""))) {
         callback(null, true);
         return;
       }
